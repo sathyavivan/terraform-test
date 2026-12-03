@@ -1,0 +1,795 @@
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.4.13 
+Update available 3.4.13 -> 3.4.14
+Run pip3 install -U checkov to update 
+
+
+terraform scan results:
+
+Passed checks: 26, Failed checks: 27, Skipped checks: 0
+
+Check: CKV_AWS_386: "Reduce potential for WhoAMI cloud image name confusion attack"
+	PASSED for resource: aws_ami.ubuntu_2404
+	File: \main.tf:50-58
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-supply-chain-policies/bc-aws-386
+[0mCheck: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	PASSED for resource: aws_security_group.alb_sg
+	File: \main.tf:79-99
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security
+[0mCheck: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: aws_security_group.alb_sg
+	File: \main.tf:79-99
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2
+[0mCheck: CKV_AWS_277: "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1"
+	PASSED for resource: aws_security_group.alb_sg
+	File: \main.tf:79-99
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-group-does-not-allow-all-traffic-on-all-ports
+[0mCheck: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	PASSED for resource: aws_security_group.app_sg
+	File: \main.tf:101-122
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security
+[0mCheck: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: aws_security_group.app_sg
+	File: \main.tf:101-122
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2
+[0mCheck: CKV_AWS_260: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80"
+	PASSED for resource: aws_security_group.app_sg
+	File: \main.tf:101-122
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-groups-do-not-allow-ingress-from-00000-to-port-80
+[0mCheck: CKV_AWS_277: "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1"
+	PASSED for resource: aws_security_group.app_sg
+	File: \main.tf:101-122
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-group-does-not-allow-all-traffic-on-all-ports
+[0mCheck: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	PASSED for resource: aws_security_group.db_sg
+	File: \main.tf:124-145
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security
+[0mCheck: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: aws_security_group.db_sg
+	File: \main.tf:124-145
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2
+[0mCheck: CKV_AWS_260: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80"
+	PASSED for resource: aws_security_group.db_sg
+	File: \main.tf:124-145
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-groups-do-not-allow-ingress-from-00000-to-port-80
+[0mCheck: CKV_AWS_277: "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1"
+	PASSED for resource: aws_security_group.db_sg
+	File: \main.tf:124-145
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-group-does-not-allow-all-traffic-on-all-ports
+[0mCheck: CKV_AWS_328: "Ensure that ALB is configured with defensive or strictest desync mitigation mode"
+	PASSED for resource: aws_lb.public_alb
+	File: \main.tf:155-163
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/bc-aws-328
+[0mCheck: CKV_AWS_261: "Ensure HTTP HTTPS Target group defines Healthcheck"
+	PASSED for resource: aws_lb_target_group.app_tg
+	File: \main.tf:165-177
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-kendra-index-server-side-encryption-uses-customer-managed-keys-cmks
+[0mCheck: CKV_AWS_46: "Ensure no hard-coded secrets exist in EC2 user data"
+	PASSED for resource: aws_instance.linux_app[0]
+	File: \main.tf:205-228
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-1
+[0mCheck: CKV_AWS_88: "EC2 instance should not have public IP."
+	PASSED for resource: aws_instance.linux_app[0]
+	File: \main.tf:205-228
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/public-policies/public-12
+[0mCheck: CKV_AWS_46: "Ensure no hard-coded secrets exist in EC2 user data"
+	PASSED for resource: aws_instance.db_server
+	File: \main.tf:240-262
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-1
+[0mCheck: CKV_AWS_88: "EC2 instance should not have public IP."
+	PASSED for resource: aws_instance.db_server
+	File: \main.tf:240-262
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/public-policies/public-12
+[0mCheck: CKV_AWS_46: "Ensure no hard-coded secrets exist in EC2 user data"
+	PASSED for resource: aws_instance.linux_app[1]
+	File: \main.tf:205-228
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-1
+[0mCheck: CKV_AWS_88: "EC2 instance should not have public IP."
+	PASSED for resource: aws_instance.linux_app[1]
+	File: \main.tf:205-228
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/public-policies/public-12
+[0mCheck: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.default
+	File: \main.tf:18-20
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5
+[0mCheck: CKV2_AWS_76: "Ensure AWS ALB attached WAFv2 WebACL is configured with AMR for Log4j Vulnerability"
+	PASSED for resource: aws_lb.public_alb
+	File: \main.tf:155-163
+Check: CKV2_AWS_74: "Ensure AWS Load Balancers use strong ciphers"
+	PASSED for resource: aws_lb_listener.http
+	File: \main.tf:179-188
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/bc-aws-2-74
+[0mCheck: CKV2_AWS_5: "Ensure that Security Groups are attached to another resource"
+	PASSED for resource: aws_security_group.alb_sg
+	File: \main.tf:79-99
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-security-groups-are-attached-to-ec2-instances-or-elastic-network-interfaces-enis
+[0mCheck: CKV2_AWS_5: "Ensure that Security Groups are attached to another resource"
+	PASSED for resource: aws_security_group.app_sg
+	File: \main.tf:101-122
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-security-groups-are-attached-to-ec2-instances-or-elastic-network-interfaces-enis
+[0mCheck: CKV2_AWS_5: "Ensure that Security Groups are attached to another resource"
+	PASSED for resource: aws_security_group.db_sg
+	File: \main.tf:124-145
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-security-groups-are-attached-to-ec2-instances-or-elastic-network-interfaces-enis
+[0mCheck: CKV_AWS_23: "Ensure every security group and rule has a description"
+	FAILED for resource: aws_security_group.alb_sg
+	File: \main.tf:79-99
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+[0m
+		[37m79 | [33mresource "aws_security_group" "alb_sg" {
+		[37m80 | [33m  name        = "3tier-public-alb-sg"
+		[37m81 | [33m  description = "Allow HTTP from internet"
+		[37m82 | [33m  vpc_id      = var.existing_vpc_id
+		[37m83 | [33m
+		[37m84 | [33m  ingress {
+		[37m85 | [33m    from_port   = 80
+		[37m86 | [33m    to_port     = 80
+		[37m87 | [33m    protocol    = "tcp"
+		[37m88 | [33m    cidr_blocks = ["0.0.0.0/0"]
+		[37m89 | [33m  }
+		[37m90 | [33m
+		[37m91 | [33m  egress {
+		[37m92 | [33m    from_port   = 0
+		[37m93 | [33m    to_port     = 0
+		[37m94 | [33m    protocol    = "-1"
+		[37m95 | [33m    cidr_blocks = ["0.0.0.0/0"]
+		[37m96 | [33m  }
+		[37m97 | [33m
+		[37m98 | [33m  tags = merge(local.common_tags, { Name = "alb-sg" })
+		[37m99 | [33m}
+
+Check: CKV_AWS_382: "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+	FAILED for resource: aws_security_group.alb_sg
+	File: \main.tf:79-99
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/bc-aws-382
+[0m
+		[37m79 | [33mresource "aws_security_group" "alb_sg" {
+		[37m80 | [33m  name        = "3tier-public-alb-sg"
+		[37m81 | [33m  description = "Allow HTTP from internet"
+		[37m82 | [33m  vpc_id      = var.existing_vpc_id
+		[37m83 | [33m
+		[37m84 | [33m  ingress {
+		[37m85 | [33m    from_port   = 80
+		[37m86 | [33m    to_port     = 80
+		[37m87 | [33m    protocol    = "tcp"
+		[37m88 | [33m    cidr_blocks = ["0.0.0.0/0"]
+		[37m89 | [33m  }
+		[37m90 | [33m
+		[37m91 | [33m  egress {
+		[37m92 | [33m    from_port   = 0
+		[37m93 | [33m    to_port     = 0
+		[37m94 | [33m    protocol    = "-1"
+		[37m95 | [33m    cidr_blocks = ["0.0.0.0/0"]
+		[37m96 | [33m  }
+		[37m97 | [33m
+		[37m98 | [33m  tags = merge(local.common_tags, { Name = "alb-sg" })
+		[37m99 | [33m}
+
+Check: CKV_AWS_260: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80"
+	FAILED for resource: aws_security_group.alb_sg
+	File: \main.tf:79-99
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-groups-do-not-allow-ingress-from-00000-to-port-80
+[0m
+		[37m79 | [33mresource "aws_security_group" "alb_sg" {
+		[37m80 | [33m  name        = "3tier-public-alb-sg"
+		[37m81 | [33m  description = "Allow HTTP from internet"
+		[37m82 | [33m  vpc_id      = var.existing_vpc_id
+		[37m83 | [33m
+		[37m84 | [33m  ingress {
+		[37m85 | [33m    from_port   = 80
+		[37m86 | [33m    to_port     = 80
+		[37m87 | [33m    protocol    = "tcp"
+		[37m88 | [33m    cidr_blocks = ["0.0.0.0/0"]
+		[37m89 | [33m  }
+		[37m90 | [33m
+		[37m91 | [33m  egress {
+		[37m92 | [33m    from_port   = 0
+		[37m93 | [33m    to_port     = 0
+		[37m94 | [33m    protocol    = "-1"
+		[37m95 | [33m    cidr_blocks = ["0.0.0.0/0"]
+		[37m96 | [33m  }
+		[37m97 | [33m
+		[37m98 | [33m  tags = merge(local.common_tags, { Name = "alb-sg" })
+		[37m99 | [33m}
+
+Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+	FAILED for resource: aws_security_group.app_sg
+	File: \main.tf:101-122
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+[0m
+		[37m101 | [33mresource "aws_security_group" "app_sg" {
+		[37m102 | [33m  name        = "3tier-private-app-sg"
+		[37m103 | [33m  description = "Allow HTTP only from Public ALB"
+		[37m104 | [33m  vpc_id      = var.existing_vpc_id
+		[37m105 | [33m
+		[37m106 | [33m  ingress {
+		[37m107 | [33m    description     = "HTTP from ALB"
+		[37m108 | [33m    from_port       = 80
+		[37m109 | [33m    to_port         = 80
+		[37m110 | [33m    protocol        = "tcp"
+		[37m111 | [33m    security_groups = [aws_security_group.alb_sg.id]
+		[37m112 | [33m  }
+		[37m113 | [33m
+		[37m114 | [33m  egress {
+		[37m115 | [33m    from_port   = 0
+		[37m116 | [33m    to_port     = 0
+		[37m117 | [33m    protocol    = "-1"
+		[37m118 | [33m    cidr_blocks = ["0.0.0.0/0"]
+		[37m119 | [33m  }
+		[37m120 | [33m
+		[37m121 | [33m  tags = merge(local.common_tags, { Name = "app-sg" })
+		[37m122 | [33m}
+
+Check: CKV_AWS_382: "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+	FAILED for resource: aws_security_group.app_sg
+	File: \main.tf:101-122
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/bc-aws-382
+[0m
+		[37m101 | [33mresource "aws_security_group" "app_sg" {
+		[37m102 | [33m  name        = "3tier-private-app-sg"
+		[37m103 | [33m  description = "Allow HTTP only from Public ALB"
+		[37m104 | [33m  vpc_id      = var.existing_vpc_id
+		[37m105 | [33m
+		[37m106 | [33m  ingress {
+		[37m107 | [33m    description     = "HTTP from ALB"
+		[37m108 | [33m    from_port       = 80
+		[37m109 | [33m    to_port         = 80
+		[37m110 | [33m    protocol        = "tcp"
+		[37m111 | [33m    security_groups = [aws_security_group.alb_sg.id]
+		[37m112 | [33m  }
+		[37m113 | [33m
+		[37m114 | [33m  egress {
+		[37m115 | [33m    from_port   = 0
+		[37m116 | [33m    to_port     = 0
+		[37m117 | [33m    protocol    = "-1"
+		[37m118 | [33m    cidr_blocks = ["0.0.0.0/0"]
+		[37m119 | [33m  }
+		[37m120 | [33m
+		[37m121 | [33m  tags = merge(local.common_tags, { Name = "app-sg" })
+		[37m122 | [33m}
+
+Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+	FAILED for resource: aws_security_group.db_sg
+	File: \main.tf:124-145
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+[0m
+		[37m124 | [33mresource "aws_security_group" "db_sg" {
+		[37m125 | [33m  name        = "3tier-isolated-db-sg"
+		[37m126 | [33m  description = "Allow PostgreSQL only from App Tier"
+		[37m127 | [33m  vpc_id      = var.existing_vpc_id
+		[37m128 | [33m
+		[37m129 | [33m  ingress {
+		[37m130 | [33m    description     = "PostgreSQL from App Servers"
+		[37m131 | [33m    from_port       = 5432
+		[37m132 | [33m    to_port         = 5432
+		[37m133 | [33m    protocol        = "tcp"
+		[37m134 | [33m    security_groups = [aws_security_group.app_sg.id]
+		[37m135 | [33m  }
+		[37m136 | [33m
+		[37m137 | [33m  egress {
+		[37m138 | [33m    from_port   = 0
+		[37m139 | [33m    to_port     = 0
+		[37m140 | [33m    protocol    = "-1"
+		[37m141 | [33m    cidr_blocks = ["0.0.0.0/0"]
+		[37m142 | [33m  }
+		[37m143 | [33m
+		[37m144 | [33m  tags = merge(local.common_tags, { Name = "db-sg" })
+		[37m145 | [33m}
+
+Check: CKV_AWS_382: "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+	FAILED for resource: aws_security_group.db_sg
+	File: \main.tf:124-145
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/bc-aws-382
+[0m
+		[37m124 | [33mresource "aws_security_group" "db_sg" {
+		[37m125 | [33m  name        = "3tier-isolated-db-sg"
+		[37m126 | [33m  description = "Allow PostgreSQL only from App Tier"
+		[37m127 | [33m  vpc_id      = var.existing_vpc_id
+		[37m128 | [33m
+		[37m129 | [33m  ingress {
+		[37m130 | [33m    description     = "PostgreSQL from App Servers"
+		[37m131 | [33m    from_port       = 5432
+		[37m132 | [33m    to_port         = 5432
+		[37m133 | [33m    protocol        = "tcp"
+		[37m134 | [33m    security_groups = [aws_security_group.app_sg.id]
+		[37m135 | [33m  }
+		[37m136 | [33m
+		[37m137 | [33m  egress {
+		[37m138 | [33m    from_port   = 0
+		[37m139 | [33m    to_port     = 0
+		[37m140 | [33m    protocol    = "-1"
+		[37m141 | [33m    cidr_blocks = ["0.0.0.0/0"]
+		[37m142 | [33m  }
+		[37m143 | [33m
+		[37m144 | [33m  tags = merge(local.common_tags, { Name = "db-sg" })
+		[37m145 | [33m}
+
+Check: CKV_AWS_131: "Ensure that ALB drops HTTP headers"
+	FAILED for resource: aws_lb.public_alb
+	File: \main.tf:155-163
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-alb-drops-http-headers
+[0m
+		[37m155 | [33mresource "aws_lb" "public_alb" {
+		[37m156 | [33m  name               = "three-tier-public-alb"
+		[37m157 | [33m  internal           = false
+		[37m158 | [33m  load_balancer_type = "application"
+		[37m159 | [33m  security_groups    = [aws_security_group.alb_sg.id]
+		[37m160 | [33m  subnets            = [local.subnet_a, local.subnet_b]
+		[37m161 | [33m
+		[37m162 | [33m  tags = merge(local.common_tags, { Name = "Public-ALB" })
+		[37m163 | [33m}
+
+Check: CKV_AWS_91: "Ensure the ELBv2 (Application/Network) has access logging enabled"
+	FAILED for resource: aws_lb.public_alb
+	File: \main.tf:155-163
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-logging-22
+[0m
+		[37m155 | [33mresource "aws_lb" "public_alb" {
+		[37m156 | [33m  name               = "three-tier-public-alb"
+		[37m157 | [33m  internal           = false
+		[37m158 | [33m  load_balancer_type = "application"
+		[37m159 | [33m  security_groups    = [aws_security_group.alb_sg.id]
+		[37m160 | [33m  subnets            = [local.subnet_a, local.subnet_b]
+		[37m161 | [33m
+		[37m162 | [33m  tags = merge(local.common_tags, { Name = "Public-ALB" })
+		[37m163 | [33m}
+
+Check: CKV_AWS_150: "Ensure that Load Balancer has deletion protection enabled"
+	FAILED for resource: aws_lb.public_alb
+	File: \main.tf:155-163
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-150
+[0m
+		[37m155 | [33mresource "aws_lb" "public_alb" {
+		[37m156 | [33m  name               = "three-tier-public-alb"
+		[37m157 | [33m  internal           = false
+		[37m158 | [33m  load_balancer_type = "application"
+		[37m159 | [33m  security_groups    = [aws_security_group.alb_sg.id]
+		[37m160 | [33m  subnets            = [local.subnet_a, local.subnet_b]
+		[37m161 | [33m
+		[37m162 | [33m  tags = merge(local.common_tags, { Name = "Public-ALB" })
+		[37m163 | [33m}
+
+Check: CKV_AWS_2: "Ensure ALB protocol is HTTPS"
+	FAILED for resource: aws_lb_listener.http
+	File: \main.tf:179-188
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-29
+[0m
+		[37m179 | [33mresource "aws_lb_listener" "http" {
+		[37m180 | [33m  load_balancer_arn = aws_lb.public_alb.arn
+		[37m181 | [33m  port              = 80
+		[37m182 | [33m  protocol          = "HTTP"
+		[37m183 | [33m
+		[37m184 | [33m  default_action {
+		[37m185 | [33m    type             = "forward"
+		[37m186 | [33m    target_group_arn = aws_lb_target_group.app_tg.arn
+		[37m187 | [33m  }
+		[37m188 | [33m}
+
+Check: CKV_AWS_126: "Ensure that detailed monitoring is enabled for EC2 instances"
+	FAILED for resource: aws_instance.linux_app[0]
+	File: \main.tf:205-228
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/ensure-that-detailed-monitoring-is-enabled-for-ec2-instances
+[0m
+		[37m205 | [33mresource "aws_instance" "linux_app" {
+		[37m206 | [33m  count                  = 2
+		[37m207 | [33m  ami                    = data.aws_ami.ubuntu_2404.id
+		[37m208 | [33m  instance_type          = var.instance_type
+		[37m209 | [33m  subnet_id              = element(local.app_instance_subnets, count.index)
+		[37m210 | [33m  vpc_security_group_ids = [aws_security_group.app_sg.id]
+		[37m211 | [33m  key_name               = aws_key_pair.generated_key.key_name
+		[37m212 | [33m
+		[37m213 | [33m  user_data = base64encode(join("\n", [
+		[37m214 | [33m    "#!/bin/bash",
+		[37m215 | [33m    "mkdir -p /var/www/html",
+		[37m216 | [33m    "hostname > /var/www/html/index.html",
+		[37m217 | [33m    "nohup python3 -m http.server 80 --directory /var/www/html >/dev/null 2>&1 &"
+		[37m218 | [33m  ]))
+		[37m219 | [33m
+		[37m220 | [33m  root_block_device {
+		[37m221 | [33m    volume_size = 8
+		[37m222 | [33m    volume_type = "gp3"
+		[37m223 | [33m  }
+		[37m224 | [33m
+		[37m225 | [33m  tags = merge(local.common_tags, {
+		[37m226 | [33m    Name = element(local.app_instance_names, count.index)
+		[37m227 | [33m  })
+		[37m228 | [33m}
+
+Check: CKV_AWS_135: "Ensure that EC2 is EBS optimized"
+	FAILED for resource: aws_instance.linux_app[0]
+	File: \main.tf:205-228
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-ec2-is-ebs-optimized
+[0m
+		[37m205 | [33mresource "aws_instance" "linux_app" {
+		[37m206 | [33m  count                  = 2
+		[37m207 | [33m  ami                    = data.aws_ami.ubuntu_2404.id
+		[37m208 | [33m  instance_type          = var.instance_type
+		[37m209 | [33m  subnet_id              = element(local.app_instance_subnets, count.index)
+		[37m210 | [33m  vpc_security_group_ids = [aws_security_group.app_sg.id]
+		[37m211 | [33m  key_name               = aws_key_pair.generated_key.key_name
+		[37m212 | [33m
+		[37m213 | [33m  user_data = base64encode(join("\n", [
+		[37m214 | [33m    "#!/bin/bash",
+		[37m215 | [33m    "mkdir -p /var/www/html",
+		[37m216 | [33m    "hostname > /var/www/html/index.html",
+		[37m217 | [33m    "nohup python3 -m http.server 80 --directory /var/www/html >/dev/null 2>&1 &"
+		[37m218 | [33m  ]))
+		[37m219 | [33m
+		[37m220 | [33m  root_block_device {
+		[37m221 | [33m    volume_size = 8
+		[37m222 | [33m    volume_type = "gp3"
+		[37m223 | [33m  }
+		[37m224 | [33m
+		[37m225 | [33m  tags = merge(local.common_tags, {
+		[37m226 | [33m    Name = element(local.app_instance_names, count.index)
+		[37m227 | [33m  })
+		[37m228 | [33m}
+
+Check: CKV_AWS_79: "Ensure Instance Metadata Service Version 1 is not enabled"
+	FAILED for resource: aws_instance.linux_app[0]
+	File: \main.tf:205-228
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-general-31
+[0m
+		[37m205 | [33mresource "aws_instance" "linux_app" {
+		[37m206 | [33m  count                  = 2
+		[37m207 | [33m  ami                    = data.aws_ami.ubuntu_2404.id
+		[37m208 | [33m  instance_type          = var.instance_type
+		[37m209 | [33m  subnet_id              = element(local.app_instance_subnets, count.index)
+		[37m210 | [33m  vpc_security_group_ids = [aws_security_group.app_sg.id]
+		[37m211 | [33m  key_name               = aws_key_pair.generated_key.key_name
+		[37m212 | [33m
+		[37m213 | [33m  user_data = base64encode(join("\n", [
+		[37m214 | [33m    "#!/bin/bash",
+		[37m215 | [33m    "mkdir -p /var/www/html",
+		[37m216 | [33m    "hostname > /var/www/html/index.html",
+		[37m217 | [33m    "nohup python3 -m http.server 80 --directory /var/www/html >/dev/null 2>&1 &"
+		[37m218 | [33m  ]))
+		[37m219 | [33m
+		[37m220 | [33m  root_block_device {
+		[37m221 | [33m    volume_size = 8
+		[37m222 | [33m    volume_type = "gp3"
+		[37m223 | [33m  }
+		[37m224 | [33m
+		[37m225 | [33m  tags = merge(local.common_tags, {
+		[37m226 | [33m    Name = element(local.app_instance_names, count.index)
+		[37m227 | [33m  })
+		[37m228 | [33m}
+
+Check: CKV_AWS_126: "Ensure that detailed monitoring is enabled for EC2 instances"
+	FAILED for resource: aws_instance.db_server
+	File: \main.tf:240-262
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/ensure-that-detailed-monitoring-is-enabled-for-ec2-instances
+[0m
+		[37m240 | [33mresource "aws_instance" "db_server" {
+		[37m241 | [33m  ami                         = data.aws_ami.ubuntu_2404.id
+		[37m242 | [33m  instance_type               = var.instance_type
+		[37m243 | [33m  subnet_id                   = local.subnet_a
+		[37m244 | [33m  vpc_security_group_ids      = [aws_security_group.db_sg.id]
+		[37m245 | [33m  key_name                    = aws_key_pair.generated_key.key_name
+		[37m246 | [33m  associate_public_ip_address = false
+		[37m247 | [33m
+		[37m248 | [33m  user_data = base64encode(join("\n", [
+		[37m249 | [33m    "#!/bin/bash",
+		[37m250 | [33m    "apt-get update -y && apt-get install -y postgresql",
+		[37m251 | [33m    "systemctl enable --now postgresql"
+		[37m252 | [33m  ]))
+		[37m253 | [33m
+		[37m254 | [33m  root_block_device {
+		[37m255 | [33m    volume_size = 8
+		[37m256 | [33m    volume_type = "gp3"
+		[37m257 | [33m  }
+		[37m258 | [33m
+		[37m259 | [33m  tags = merge(local.common_tags, {
+		[37m260 | [33m    Name = "Ubuntu-Isolated-DB-Server"
+		[37m261 | [33m  })
+		[37m262 | [33m}
+
+Check: CKV_AWS_135: "Ensure that EC2 is EBS optimized"
+	FAILED for resource: aws_instance.db_server
+	File: \main.tf:240-262
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-ec2-is-ebs-optimized
+[0m
+		[37m240 | [33mresource "aws_instance" "db_server" {
+		[37m241 | [33m  ami                         = data.aws_ami.ubuntu_2404.id
+		[37m242 | [33m  instance_type               = var.instance_type
+		[37m243 | [33m  subnet_id                   = local.subnet_a
+		[37m244 | [33m  vpc_security_group_ids      = [aws_security_group.db_sg.id]
+		[37m245 | [33m  key_name                    = aws_key_pair.generated_key.key_name
+		[37m246 | [33m  associate_public_ip_address = false
+		[37m247 | [33m
+		[37m248 | [33m  user_data = base64encode(join("\n", [
+		[37m249 | [33m    "#!/bin/bash",
+		[37m250 | [33m    "apt-get update -y && apt-get install -y postgresql",
+		[37m251 | [33m    "systemctl enable --now postgresql"
+		[37m252 | [33m  ]))
+		[37m253 | [33m
+		[37m254 | [33m  root_block_device {
+		[37m255 | [33m    volume_size = 8
+		[37m256 | [33m    volume_type = "gp3"
+		[37m257 | [33m  }
+		[37m258 | [33m
+		[37m259 | [33m  tags = merge(local.common_tags, {
+		[37m260 | [33m    Name = "Ubuntu-Isolated-DB-Server"
+		[37m261 | [33m  })
+		[37m262 | [33m}
+
+Check: CKV_AWS_79: "Ensure Instance Metadata Service Version 1 is not enabled"
+	FAILED for resource: aws_instance.db_server
+	File: \main.tf:240-262
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-general-31
+[0m
+		[37m240 | [33mresource "aws_instance" "db_server" {
+		[37m241 | [33m  ami                         = data.aws_ami.ubuntu_2404.id
+		[37m242 | [33m  instance_type               = var.instance_type
+		[37m243 | [33m  subnet_id                   = local.subnet_a
+		[37m244 | [33m  vpc_security_group_ids      = [aws_security_group.db_sg.id]
+		[37m245 | [33m  key_name                    = aws_key_pair.generated_key.key_name
+		[37m246 | [33m  associate_public_ip_address = false
+		[37m247 | [33m
+		[37m248 | [33m  user_data = base64encode(join("\n", [
+		[37m249 | [33m    "#!/bin/bash",
+		[37m250 | [33m    "apt-get update -y && apt-get install -y postgresql",
+		[37m251 | [33m    "systemctl enable --now postgresql"
+		[37m252 | [33m  ]))
+		[37m253 | [33m
+		[37m254 | [33m  root_block_device {
+		[37m255 | [33m    volume_size = 8
+		[37m256 | [33m    volume_type = "gp3"
+		[37m257 | [33m  }
+		[37m258 | [33m
+		[37m259 | [33m  tags = merge(local.common_tags, {
+		[37m260 | [33m    Name = "Ubuntu-Isolated-DB-Server"
+		[37m261 | [33m  })
+		[37m262 | [33m}
+
+Check: CKV_AWS_126: "Ensure that detailed monitoring is enabled for EC2 instances"
+	FAILED for resource: aws_instance.linux_app[1]
+	File: \main.tf:205-228
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/ensure-that-detailed-monitoring-is-enabled-for-ec2-instances
+[0m
+		[37m205 | [33mresource "aws_instance" "linux_app" {
+		[37m206 | [33m  count                  = 2
+		[37m207 | [33m  ami                    = data.aws_ami.ubuntu_2404.id
+		[37m208 | [33m  instance_type          = var.instance_type
+		[37m209 | [33m  subnet_id              = element(local.app_instance_subnets, count.index)
+		[37m210 | [33m  vpc_security_group_ids = [aws_security_group.app_sg.id]
+		[37m211 | [33m  key_name               = aws_key_pair.generated_key.key_name
+		[37m212 | [33m
+		[37m213 | [33m  user_data = base64encode(join("\n", [
+		[37m214 | [33m    "#!/bin/bash",
+		[37m215 | [33m    "mkdir -p /var/www/html",
+		[37m216 | [33m    "hostname > /var/www/html/index.html",
+		[37m217 | [33m    "nohup python3 -m http.server 80 --directory /var/www/html >/dev/null 2>&1 &"
+		[37m218 | [33m  ]))
+		[37m219 | [33m
+		[37m220 | [33m  root_block_device {
+		[37m221 | [33m    volume_size = 8
+		[37m222 | [33m    volume_type = "gp3"
+		[37m223 | [33m  }
+		[37m224 | [33m
+		[37m225 | [33m  tags = merge(local.common_tags, {
+		[37m226 | [33m    Name = element(local.app_instance_names, count.index)
+		[37m227 | [33m  })
+		[37m228 | [33m}
+
+Check: CKV_AWS_135: "Ensure that EC2 is EBS optimized"
+	FAILED for resource: aws_instance.linux_app[1]
+	File: \main.tf:205-228
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-ec2-is-ebs-optimized
+[0m
+		[37m205 | [33mresource "aws_instance" "linux_app" {
+		[37m206 | [33m  count                  = 2
+		[37m207 | [33m  ami                    = data.aws_ami.ubuntu_2404.id
+		[37m208 | [33m  instance_type          = var.instance_type
+		[37m209 | [33m  subnet_id              = element(local.app_instance_subnets, count.index)
+		[37m210 | [33m  vpc_security_group_ids = [aws_security_group.app_sg.id]
+		[37m211 | [33m  key_name               = aws_key_pair.generated_key.key_name
+		[37m212 | [33m
+		[37m213 | [33m  user_data = base64encode(join("\n", [
+		[37m214 | [33m    "#!/bin/bash",
+		[37m215 | [33m    "mkdir -p /var/www/html",
+		[37m216 | [33m    "hostname > /var/www/html/index.html",
+		[37m217 | [33m    "nohup python3 -m http.server 80 --directory /var/www/html >/dev/null 2>&1 &"
+		[37m218 | [33m  ]))
+		[37m219 | [33m
+		[37m220 | [33m  root_block_device {
+		[37m221 | [33m    volume_size = 8
+		[37m222 | [33m    volume_type = "gp3"
+		[37m223 | [33m  }
+		[37m224 | [33m
+		[37m225 | [33m  tags = merge(local.common_tags, {
+		[37m226 | [33m    Name = element(local.app_instance_names, count.index)
+		[37m227 | [33m  })
+		[37m228 | [33m}
+
+Check: CKV_AWS_79: "Ensure Instance Metadata Service Version 1 is not enabled"
+	FAILED for resource: aws_instance.linux_app[1]
+	File: \main.tf:205-228
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-general-31
+[0m
+		[37m205 | [33mresource "aws_instance" "linux_app" {
+		[37m206 | [33m  count                  = 2
+		[37m207 | [33m  ami                    = data.aws_ami.ubuntu_2404.id
+		[37m208 | [33m  instance_type          = var.instance_type
+		[37m209 | [33m  subnet_id              = element(local.app_instance_subnets, count.index)
+		[37m210 | [33m  vpc_security_group_ids = [aws_security_group.app_sg.id]
+		[37m211 | [33m  key_name               = aws_key_pair.generated_key.key_name
+		[37m212 | [33m
+		[37m213 | [33m  user_data = base64encode(join("\n", [
+		[37m214 | [33m    "#!/bin/bash",
+		[37m215 | [33m    "mkdir -p /var/www/html",
+		[37m216 | [33m    "hostname > /var/www/html/index.html",
+		[37m217 | [33m    "nohup python3 -m http.server 80 --directory /var/www/html >/dev/null 2>&1 &"
+		[37m218 | [33m  ]))
+		[37m219 | [33m
+		[37m220 | [33m  root_block_device {
+		[37m221 | [33m    volume_size = 8
+		[37m222 | [33m    volume_type = "gp3"
+		[37m223 | [33m  }
+		[37m224 | [33m
+		[37m225 | [33m  tags = merge(local.common_tags, {
+		[37m226 | [33m    Name = element(local.app_instance_names, count.index)
+		[37m227 | [33m  })
+		[37m228 | [33m}
+
+Check: CKV2_AWS_20: "Ensure that ALB redirects HTTP requests into HTTPS ones"
+	FAILED for resource: aws_lb.public_alb
+	File: \main.tf:155-163
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-alb-redirects-http-requests-into-https-ones
+[0m
+		[37m155 | [33mresource "aws_lb" "public_alb" {
+		[37m156 | [33m  name               = "three-tier-public-alb"
+		[37m157 | [33m  internal           = false
+		[37m158 | [33m  load_balancer_type = "application"
+		[37m159 | [33m  security_groups    = [aws_security_group.alb_sg.id]
+		[37m160 | [33m  subnets            = [local.subnet_a, local.subnet_b]
+		[37m161 | [33m
+		[37m162 | [33m  tags = merge(local.common_tags, { Name = "Public-ALB" })
+		[37m163 | [33m}
+
+Check: CKV2_AWS_28: "Ensure public facing ALB are protected by WAF"
+	FAILED for resource: aws_lb.public_alb
+	File: \main.tf:155-163
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-public-facing-alb-are-protected-by-waf
+[0m
+		[37m155 | [33mresource "aws_lb" "public_alb" {
+		[37m156 | [33m  name               = "three-tier-public-alb"
+		[37m157 | [33m  internal           = false
+		[37m158 | [33m  load_balancer_type = "application"
+		[37m159 | [33m  security_groups    = [aws_security_group.alb_sg.id]
+		[37m160 | [33m  subnets            = [local.subnet_a, local.subnet_b]
+		[37m161 | [33m
+		[37m162 | [33m  tags = merge(local.common_tags, { Name = "Public-ALB" })
+		[37m163 | [33m}
+
+Check: CKV_AWS_103: "Ensure that load balancer is using at least TLS 1.2"
+	FAILED for resource: aws_lb_listener.http
+	File: \main.tf:179-188
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-general-43
+[0m
+		[37m179 | [33mresource "aws_lb_listener" "http" {
+		[37m180 | [33m  load_balancer_arn = aws_lb.public_alb.arn
+		[37m181 | [33m  port              = 80
+		[37m182 | [33m  protocol          = "HTTP"
+		[37m183 | [33m
+		[37m184 | [33m  default_action {
+		[37m185 | [33m    type             = "forward"
+		[37m186 | [33m    target_group_arn = aws_lb_target_group.app_tg.arn
+		[37m187 | [33m  }
+		[37m188 | [33m}
+
+Check: CKV2_AWS_41: "Ensure an IAM role is attached to EC2 instance"
+	FAILED for resource: aws_instance.linux_app[0]
+	File: \main.tf:205-228
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-an-iam-role-is-attached-to-ec2-instance
+[0m
+		[37m205 | [33mresource "aws_instance" "linux_app" {
+		[37m206 | [33m  count                  = 2
+		[37m207 | [33m  ami                    = data.aws_ami.ubuntu_2404.id
+		[37m208 | [33m  instance_type          = var.instance_type
+		[37m209 | [33m  subnet_id              = element(local.app_instance_subnets, count.index)
+		[37m210 | [33m  vpc_security_group_ids = [aws_security_group.app_sg.id]
+		[37m211 | [33m  key_name               = aws_key_pair.generated_key.key_name
+		[37m212 | [33m
+		[37m213 | [33m  user_data = base64encode(join("\n", [
+		[37m214 | [33m    "#!/bin/bash",
+		[37m215 | [33m    "mkdir -p /var/www/html",
+		[37m216 | [33m    "hostname > /var/www/html/index.html",
+		[37m217 | [33m    "nohup python3 -m http.server 80 --directory /var/www/html >/dev/null 2>&1 &"
+		[37m218 | [33m  ]))
+		[37m219 | [33m
+		[37m220 | [33m  root_block_device {
+		[37m221 | [33m    volume_size = 8
+		[37m222 | [33m    volume_type = "gp3"
+		[37m223 | [33m  }
+		[37m224 | [33m
+		[37m225 | [33m  tags = merge(local.common_tags, {
+		[37m226 | [33m    Name = element(local.app_instance_names, count.index)
+		[37m227 | [33m  })
+		[37m228 | [33m}
+
+Check: CKV2_AWS_41: "Ensure an IAM role is attached to EC2 instance"
+	FAILED for resource: aws_instance.db_server
+	File: \main.tf:240-262
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-an-iam-role-is-attached-to-ec2-instance
+[0m
+		[37m240 | [33mresource "aws_instance" "db_server" {
+		[37m241 | [33m  ami                         = data.aws_ami.ubuntu_2404.id
+		[37m242 | [33m  instance_type               = var.instance_type
+		[37m243 | [33m  subnet_id                   = local.subnet_a
+		[37m244 | [33m  vpc_security_group_ids      = [aws_security_group.db_sg.id]
+		[37m245 | [33m  key_name                    = aws_key_pair.generated_key.key_name
+		[37m246 | [33m  associate_public_ip_address = false
+		[37m247 | [33m
+		[37m248 | [33m  user_data = base64encode(join("\n", [
+		[37m249 | [33m    "#!/bin/bash",
+		[37m250 | [33m    "apt-get update -y && apt-get install -y postgresql",
+		[37m251 | [33m    "systemctl enable --now postgresql"
+		[37m252 | [33m  ]))
+		[37m253 | [33m
+		[37m254 | [33m  root_block_device {
+		[37m255 | [33m    volume_size = 8
+		[37m256 | [33m    volume_type = "gp3"
+		[37m257 | [33m  }
+		[37m258 | [33m
+		[37m259 | [33m  tags = merge(local.common_tags, {
+		[37m260 | [33m    Name = "Ubuntu-Isolated-DB-Server"
+		[37m261 | [33m  })
+		[37m262 | [33m}
+
+Check: CKV2_AWS_41: "Ensure an IAM role is attached to EC2 instance"
+	FAILED for resource: aws_instance.linux_app[1]
+	File: \main.tf:205-228
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-an-iam-role-is-attached-to-ec2-instance
+[0m
+		[37m205 | [33mresource "aws_instance" "linux_app" {
+		[37m206 | [33m  count                  = 2
+		[37m207 | [33m  ami                    = data.aws_ami.ubuntu_2404.id
+		[37m208 | [33m  instance_type          = var.instance_type
+		[37m209 | [33m  subnet_id              = element(local.app_instance_subnets, count.index)
+		[37m210 | [33m  vpc_security_group_ids = [aws_security_group.app_sg.id]
+		[37m211 | [33m  key_name               = aws_key_pair.generated_key.key_name
+		[37m212 | [33m
+		[37m213 | [33m  user_data = base64encode(join("\n", [
+		[37m214 | [33m    "#!/bin/bash",
+		[37m215 | [33m    "mkdir -p /var/www/html",
+		[37m216 | [33m    "hostname > /var/www/html/index.html",
+		[37m217 | [33m    "nohup python3 -m http.server 80 --directory /var/www/html >/dev/null 2>&1 &"
+		[37m218 | [33m  ]))
+		[37m219 | [33m
+		[37m220 | [33m  root_block_device {
+		[37m221 | [33m    volume_size = 8
+		[37m222 | [33m    volume_type = "gp3"
+		[37m223 | [33m  }
+		[37m224 | [33m
+		[37m225 | [33m  tags = merge(local.common_tags, {
+		[37m226 | [33m    Name = element(local.app_instance_names, count.index)
+		[37m227 | [33m  })
+		[37m228 | [33m}
+
+Check: CKV_AWS_378: "Ensure AWS Load Balancer doesn't use HTTP protocol"
+	FAILED for resource: aws_lb_target_group.app_tg
+	File: \main.tf:165-177
+	Guide: [1mhttps://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/bc-aws-378
+[0m
+		[37m165 | [33mresource "aws_lb_target_group" "app_tg" {
+		[37m166 | [33m  name     = "three-tier-ubuntu-tg"
+		[37m167 | [33m  port     = 80
+		[37m168 | [33m  protocol = "HTTP"
+		[37m169 | [33m  vpc_id   = var.existing_vpc_id
+		[37m170 | [33m
+		[37m171 | [33m  health_check {
+		[37m172 | [33m    path                = "/"
+		[37m173 | [33m    healthy_threshold   = 2
+		[37m174 | [33m    unhealthy_threshold = 2
+		[37m175 | [33m    interval            = 15
+		[37m176 | [33m  }
+		[37m177 | [33m}
+

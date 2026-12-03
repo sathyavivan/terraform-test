@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vulnerable-web-app
+  labels:
+    app: web-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+      - name: nginx-container
+        image: nginx:1.25
+        ports:
+        - containerPort: 80
+        # ISSUE 1 (CKV_K8S_23): Explicitly running as root (UID 0).
+        # Leaving securityContext unset entirely will also trigger CKV_K8S_23.
+        securityContext:
+          runAsUser: 0
+        # ISSUE 2 (CKV_K8S_11 & CKV_K8S_13): Missing resources.limits block.
+        # Only requests are defined here, leaving CPU and memory limits uncapped.
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"

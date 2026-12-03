@@ -1,0 +1,23 @@
+"Act as a Senior Cloud Security Architect and Compliance Auditor.
+
+Task: Analyze the attached Checkov scan output (results.txt). Parse all failed checks and misconfigurations, then produce a comprehensive security and compliance audit report formatted for export into an Excel workbook (.xlsx) with two tabs: 'Executive Summary' and 'Detailed Findings'.
+
+Required Output Structure:
+
+Tab 1: Executive Summary
+- Scan Overview: Total checks run, Passed checks, Failed checks, and Skipped checks.
+- Risk Breakdown: Count of failed checks grouped by Risk Level (Critical, High, Medium, Low) with a summary of primary risk themes.
+- Top 3 Most Urgent Vulnerabilities: Prioritized list of the highest-impact issues requiring immediate remediation.
+- Key Compliance Frameworks at Risk: Summary of regulatory and industry standards violated (e.g., EU GDPR, PCI-DSS, HIPAA, SOC 2, ISO 27001, CIS Benchmarks, NIST 800-53).
+
+Tab 2: Detailed Findings (Table Columns)
+Group rows by Risk Level (Critical -> High -> Medium -> Low) and populate the following columns for every failed check:
+1. Risk Level: Critical, High, Medium, or Low.
+2. Check ID: Exact Checkov rule ID (e.g., CKV_AWS_...).
+3. Check Title: Exact description from the scan.
+4. Affected Resource(s): Specific Terraform resource names and instance counts.
+5. File & Line Numbers: Exact file path and line numbers from the scan.
+6. Technical Analysis: Clear explanation of the misconfiguration and why it is insecure.
+7. Potential Security Breach: Specific attack vector or exploit scenario (e.g., MitM, SSRF credential theft, data exfiltration).
+8. Compliance & Legal Violations: Specific regulatory frameworks, laws, or standards violated and the exact control/article breached.
+9. Action to Take & Terraform Fix: Step-by-step remediation instructions and exact HCL code snippet to resolve the issue."
